@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Oneness Alchemy Pastel Orb Crest">
+  <defs>
+    <linearGradient id="orbGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#DDD0F4"/>
+      <stop offset="52%" stop-color="#F3DCEB"/>
+      <stop offset="100%" stop-color="#F7D5B9"/>
+    </linearGradient>
+    <linearGradient id="deepGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9872F"/>
+      <stop offset="50%" stop-color="#CFA049"/>
+      <stop offset="100%" stop-color="#9E6E22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Pastel Lavender-Blush-Peach Orb -->
+  <circle cx="128" cy="130" r="96" fill="url(#orbGrad)"/>
+  <!-- Open Champagne-Gold Unity Ring (Deepened for >3:1 Contrast on Cream) -->
+  <path d="M104 20 A110 110 0 1 0 152 20" fill="none" stroke="url(#deepGold)" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Crown 4-Point Star -->
+  <path d="M128 8 C129.6 16.5 132.5 19.4 141 21 C132.5 22.6 129.6 25.5 128 34 C126.4 25.5 123.5 22.6 115 21 C123.5 19.4 126.4 16.5 128 8 Z" fill="url(#deepGold)"/>
+
+  <!-- Amethyst & Gold Monoline Rising Phoenix -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#5D3E87">
+      <path d="M119 124 C95 113 71 91 59 61 C75 81 95 97 118 107" stroke-width="3.0"/>
+      <path d="M117 129 C90 123 66 105 52 80 C70 97 91 110 116 117" stroke-width="2.6"/>
+      <path d="M118 135 C93 135 72 123 58 103 C76 116 95 123 117 126" stroke-width="2.3"/>
+      <g transform="translate(256,0) scale(-1,1)">
+        <path d="M119 124 C95 113 71 91 59 61 C75 81 95 97 118 107" stroke-width="3.0"/>
+        <path d="M117 129 C90 123 66 105 52 80 C70 97 91 110 116 117" stroke-width="2.6"/>
+        <path d="M118 135 C93 135 72 123 58 103 C76 116 95 123 117 126" stroke-width="2.3"/>
+      </g>
+      <path d="M128 158 C120 145 117 131 120 115 C122 103 121 91 125 82 C129 74 137 70 144 70 C139 75 135 79 134 85 C132 96 135 108 137 120 C139 134 136 146 128 158 Z" stroke-width="2.8"/>
+      <path d="M124 82 C116 77 111 72 108 66" stroke-width="2.3"/>
+      <path d="M125 157 C118 171 117 183 121 196" stroke-width="2.3"/>
+      <path d="M131 157 C138 171 139 183 135 196" stroke-width="2.3"/>
+    </g>
+    <!-- Gold Inner Accent Line -->
+    <path d="M128 158 C128 172 128 184 128 197" stroke="url(#deepGold)" stroke-width="2.5"/>
+    <path d="M128 96 C125 116 125 136 128 156" stroke="url(#deepGold)" stroke-width="2.2"/>
+  </g>
+
+  <!-- Sage-Green & Gold Lotus Blossom at Base -->
+  <g fill="#FDF6EE" fill-opacity="0.7" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M128 236 C109 234 94 224 88 213 C103 211 117 219 128 236 Z" stroke="#6E9A72"/>
+    <path d="M128 236 C147 234 162 224 168 213 C153 211 139 219 128 236 Z" stroke="#6E9A72"/>
+    <path d="M128 236 C113 226 106 211 108 198 C120 204 126 217 128 236 Z" stroke="url(#deepGold)"/>
+    <path d="M128 236 C143 226 150 211 148 198 C136 204 130 217 128 236 Z" stroke="url(#deepGold)"/>
+    <path d="M128 236 C118 221 118 204 128 191 C138 204 138 221 128 236 Z" stroke="url(#deepGold)"/>
+  </g>
+</svg>
