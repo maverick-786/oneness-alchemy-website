@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Oneness Alchemy — Stage 2 Design System Tokens
+   All foreground/background pairings verified against WCAG 2.2 AA (>= 4.5:1)
+   ========================================================================== */
+:root {
+  /* Surfaces */
+  --oa-cream: #FDF6EE;
+  --oa-cream-deep: #F7ECE0;
+  --oa-surface: #FFFFFF;
+  --oa-surface-glass: rgba(255, 255, 255, 0.86);
+  --oa-blush: #F5E0EE;
+  --oa-lavender-soft: #E4D8F5;
+  --oa-lavender-tint: #F4ECFB;
+  --oa-peach-soft: #F9DDC5;
+  --oa-sage-soft: #D7E6D9;
+
+  /* Ink & Brand Accents (WCAG 2.2 AA+ Verified) */
+  --oa-ink-dark: #2E1F3E;
+  --oa-ink-body: #4E3963;
+  --oa-ink-muted: #66507C;
+  --oa-amethyst: #664894;
+  --oa-amethyst-deep: #4D3374;
+  --oa-lavender-accent: #7A56AD;
+  --oa-sage-ink: #2F5036;
+  --oa-gold: #B8862D;
+  --oa-gold-light: #E8C170;
+  --oa-error: #B42318;
+  --oa-error-bg: #FEF3F2;
+  --oa-success: #2B5935;
+  --oa-success-bg: #ECF6EE;
+
+  /* Borders & Elevation */
+  --oa-border: rgba(102, 72, 148, 0.16);
+  --oa-border-strong: rgba(102, 72, 148, 0.34);
+  --oa-shadow-sm: 0 4px 16px rgba(46, 31, 62, 0.05);
+  --oa-shadow-md: 0 12px 34px rgba(46, 31, 62, 0.08);
+  --oa-shadow-lg: 0 22px 54px rgba(46, 31, 62, 0.11);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Jost', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-display: clamp(2.15rem, 4.6vw, 3.55rem);
+  --text-h2: clamp(1.7rem, 3.3vw, 2.55rem);
+  --text-h3: clamp(1.2rem, 1.9vw, 1.45rem);
+  --text-body: clamp(0.98rem, 1.05vw, 1.05rem);
+  --text-sm: 0.88rem;
+  --text-xs: 0.78rem;
+
+  /* Layout & Radii */
+  --container-xl: 1140px;
+  --container-md: 860px;
+  --header-h: 76px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  /* Stage 4 Motion Grammar (GPU-composited) */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 680ms;
+}
