@@ -1,10 +1,29 @@
 /* ==========================================================================
-   Oneness Alchemy — Stage 3 & Stage 4 Interactive Runtime
+   Oneness Alchemy — Interactive Runtime
+   - Centralized WhatsApp/Calendly hydration from window.ONENESS_CONFIG
    - Auto-measuring responsive Popover Navigation + accessible Services submenu
    - GPU-composited scroll reveals respecting prefers-reduced-motion
-   - Accessible :user-invalid + ARIA live-region form validation
+   - Accessible :user-invalid + ARIA live-region form validation + PDF reveal
+   - Interactive 5-Question Healing Pathway Self-Check Quiz
+   - Accessible INR / USD Currency Switcher
+   - Interactive 4-4-6 Calm Breathwork Pacer
    ========================================================================== */
 (() => {
+  const cfg = window.ONENESS_CONFIG || {};
+
+  /* ---- 0. Centralized WhatsApp & Calendly Hydration ---- */
+  if (cfg.whatsappNumber) {
+    const waBase = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(
+      cfg.defaultWhatsappMessage || 'Hi Kusumaa, I visited Oneness Alchemy.'
+    )}`;
+    document.querySelectorAll('a[data-wa-link]').forEach((a) => {
+      const customMsg = a.dataset.waMessage;
+      a.href = customMsg
+        ? `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(customMsg)}`
+        : waBase;
+    });
+  }
+
   /* ---- 1. Responsive Site Navigation (Modern Web Guidance) ---- */
   const header = document.querySelector('.site-header');
   const inner = header?.querySelector('.header-inner');
@@ -67,12 +86,10 @@
 
       if (trigger) trigger.setAttribute('aria-expanded', 'false');
       hoverPreview = false;
-
       requestAnimationFrame(() => header.classList.remove('is-measuring'));
     };
 
     if (submenu && trigger) {
-      // Narrow inline disclosure toggle
       trigger.addEventListener('click', (e) => {
         if (header.classList.contains('is-wide')) {
           if (hoverPreview) {
@@ -87,7 +104,6 @@
         trigger.setAttribute('aria-expanded', String(!expanded));
       });
 
-      // Wide popover state sync + fallback positioning
       submenu.addEventListener('toggle', (e) => {
         if (!header.classList.contains('is-wide')) return;
         const isOpen = e.newState === 'open';
@@ -96,7 +112,6 @@
         else hoverPreview = false;
       });
 
-      // Wide hover preview (mouse/pen only)
       dropdownLi.addEventListener('pointerenter', (e) => {
         if (!header.classList.contains('is-wide')) return;
         if (e.pointerType === 'touch' || !window.matchMedia('(hover: hover)').matches) return;
@@ -115,7 +130,6 @@
         }
       });
 
-      // Close submenu when keyboard focus leaves the entire dropdown <li>
       dropdownLi.addEventListener('focusout', (e) => {
         if (!header.classList.contains('is-wide')) return;
         if (e.relatedTarget && !dropdownLi.contains(e.relatedTarget) && submenu.matches(':popover-open')) {
@@ -131,7 +145,7 @@
     syncLayout(true);
   }
 
-  /* ---- 2. Stage 4 GPU-Composited Scroll Reveals ---- */
+  /* ---- 2. GPU-Composited Scroll Reveals ---- */
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveals = document.querySelectorAll('.reveal');
   if (prefersReduced || !('IntersectionObserver' in window)) {
@@ -151,14 +165,14 @@
     reveals.forEach((el) => io.observe(el));
   }
 
-  /* ---- 3. Accessible :user-invalid + ARIA Form Validation ---- */
+  /* ---- 3. Accessible :user-invalid + ARIA Form Validation + Serverless Submit ---- */
+  const announcer = document.createElement('div');
+  announcer.setAttribute('aria-live', 'polite');
+  announcer.classList.add('visually-hidden');
+  document.body.append(announcer);
+
   const forms = document.querySelectorAll('form[data-oa-form]');
   if (forms.length) {
-    const announcer = document.createElement('div');
-    announcer.setAttribute('aria-live', 'polite');
-    announcer.classList.add('visually-hidden');
-    document.body.append(announcer);
-
     let announceTimer;
     let announcedField;
     const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
@@ -230,7 +244,6 @@
 
     forms.forEach((form) => {
       form.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
-
       form.addEventListener('blur', (e) => syncAria(e.target, true, true), true);
       form.addEventListener('input', (e) => {
         if (e.target.hasAttribute('aria-invalid')) syncAria(e.target, false, flagged.has(e.target));
@@ -241,7 +254,7 @@
         syncAria(e.target, false, true);
       }, true);
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!form.checkValidity()) {
           let firstBad = null;
@@ -254,6 +267,31 @@
           firstBad?.focus();
           return;
         }
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const origLabel = submitBtn?.textContent;
+        if (submitBtn) {
+          submitBtn.setAttribute('aria-busy', 'true');
+          submitBtn.textContent = 'Sending…';
+        }
+
+        if (cfg.formEndpoint) {
+          try {
+            const fd = new FormData(form);
+            if (cfg.web3formsAccessKey) fd.append('access_key', cfg.web3formsAccessKey);
+            await fetch(cfg.formEndpoint, {
+              method: 'POST',
+              body: fd,
+              headers: { Accept: 'application/json' }
+            });
+          } catch (_) {}
+        }
+
+        if (submitBtn) {
+          submitBtn.removeAttribute('aria-busy');
+          submitBtn.textContent = origLabel;
+        }
+
         const statusId = form.dataset.status;
         const statusEl = statusId ? document.getElementById(statusId) : null;
         if (statusEl) {
@@ -266,5 +304,229 @@
         }, 0);
       });
     });
+  }
+
+  /* ---- 4. Interactive 2-Minute Healing Pathway Self-Check Quiz ---- */
+  const quizEl = document.getElementById('oa-pathway-quiz');
+  if (quizEl) {
+    const QUESTIONS = [
+      {
+        q: 'Which feeling visits you most often right now?',
+        opts: [
+          { text: 'I feel like I have to earn love, please everyone, or prove I am enough.', key: 'inner-child' },
+          { text: 'A relentless inner voice criticises my mistakes and pushes me toward perfectionism.', key: 'inner-critic' },
+          { text: 'I feel constantly on edge, exhausted, or emotionally numb after difficult experiences.', key: 'trauma' },
+          { text: 'I second-guess my reality, walk on eggshells, or feel drained by a controlling relationship.', key: 'narcissistic' },
+          { text: 'I react or snap at my child when stressed, and then drown in parent guilt.', key: 'parenting' }
+        ]
+      },
+      {
+        q: 'When conflict or stress arises, what does your body usually do first?',
+        opts: [
+          { text: 'I over-give, apologize quickly, or worry someone will pull away.', key: 'inner-child' },
+          { text: 'My mind races nonstop with overthinking, worry, and difficulty slowing down.', key: 'mindfulness' },
+          { text: 'I freeze, shut down emotionally, or feel suddenly flooded by past pain.', key: 'trauma' },
+          { text: 'I feel confused, blamed, and unsure whether my own feelings are valid.', key: 'narcissistic' },
+          { text: 'I lose patience with my family even though I deeply want to stay calm and connected.', key: 'parenting' }
+        ]
+      },
+      {
+        q: 'What feels hardest for you in everyday life lately?',
+        opts: [
+          { text: 'Saying no without guilt or letting myself rest without feeling lazy.', key: 'inner-critic' },
+          { text: 'Feeling truly safe, grounded, and present in my own body.', key: 'mindfulness' },
+          { text: 'Trusting my own clarity and holding firm emotional boundaries.', key: 'narcissistic' },
+          { text: 'Breaking out of limiting beliefs to create the career, abundance, or future I envision.', key: 'manifestation' },
+          { text: 'Parenting consciously without repeating patterns from my own childhood.', key: 'parenting' }
+        ]
+      },
+      {
+        q: 'Which quiet longing resonates most with your heart today?',
+        opts: [
+          { text: 'To feel whole, loved, and emotionally safe inside myself.', key: 'inner-child' },
+          { text: 'To silence harsh self-judgment and become my own compassionate ally.', key: 'inner-critic' },
+          { text: 'To move beyond survival mode into deep nervous-system peace.', key: 'trauma' },
+          { text: 'To bring calm presence and joy back into my daily rhythm.', key: 'mindfulness' },
+          { text: 'To align my mindset, self-belief, and inspired action with my next chapter.', key: 'manifestation' }
+        ]
+      }
+    ];
+
+    const PATHWAYS = {
+      'inner-child': {
+        name: 'Inner Child Healing',
+        href: 'inner-child-healing/',
+        desc: 'Your answers point gently toward unmet childhood needs still shaping how you seek safety, approval, and love today. Reparenting your younger self restores deep, effortless self-worth.'
+      },
+      'inner-critic': {
+        name: 'Inner Critic Healing',
+        href: 'inner-critic-healing/',
+        desc: 'You carry a heavy internal standard that rarely lets you rest. Softening that protective inner critic into grounded self-compassion will bring huge relief and quiet confidence.'
+      },
+      trauma: {
+        name: 'Trauma Recovery Healing',
+        href: 'trauma-recovery-healing/',
+        desc: 'Your nervous system has been working overtime to keep you safe. Gentle, body-aware trauma-informed sessions help you move steadily out of survival mode into calm resilience.'
+      },
+      narcissistic: {
+        name: 'Narcissistic Abuse Coaching',
+        href: 'narcissistic-abuse-coaching/',
+        desc: 'Emotional manipulation erodes self-trust slowly. Specialized trauma-informed support will help you restore clarity, untangle trauma bonds, and rebuild firm, peaceful boundaries.'
+      },
+      parenting: {
+        name: 'Conscious Parenting',
+        href: 'conscious-parenting/',
+        desc: 'Your love for your child is deep—and your triggers are simply old nervous-system wounds asking for care. Healing your triggers transforms guilt into calm, connected leadership.'
+      },
+      mindfulness: {
+        name: 'Mindfulness Coaching',
+        href: 'mindfulness-coaching/',
+        desc: 'An overactive mind and relentless pace have disconnected you from stillness. Practical breath and presence tools will anchor your nervous system back into daily clarity.'
+      },
+      manifestation: {
+        name: 'Manifestation Coaching',
+        href: 'manifestation/',
+        desc: 'You are ready to move from hesitation into intentional creation—clearing subconscious blocks around worth and taking aligned, confident action toward your vision.'
+      }
+    };
+
+    let step = 0;
+    const scores = {};
+
+    const renderStep = () => {
+      const qObj = QUESTIONS[step];
+      const pct = Math.round(((step + 1) / QUESTIONS.length) * 100);
+      quizEl.innerHTML = `
+        <div class="quiz-progress-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Self-check progress">
+          <div class="quiz-progress-fill" style="width:${pct}%"></div>
+        </div>
+        <p class="quiz-step-meta">Reflection ${step + 1} of ${QUESTIONS.length}</p>
+        <h3 class="quiz-question">${qObj.q}</h3>
+        <div class="quiz-options">
+          ${qObj.opts.map((o, idx) => `<button type="button" class="quiz-opt-btn" data-key="${o.key}" data-idx="${idx}">${o.text}</button>`).join('')}
+        </div>
+      `;
+      quizEl.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.key;
+          scores[k] = (scores[k] || 0) + 1;
+          step += 1;
+          if (step < QUESTIONS.length) {
+            renderStep();
+            quizEl.querySelector('.quiz-opt-btn')?.focus();
+          } else {
+            renderResult();
+          }
+        });
+      });
+    };
+
+    const renderResult = () => {
+      const bestKey = Object.entries(scores).sort((a, b) => b[1] - a[1])[0]?.[0] || 'inner-child';
+      const rec = PATHWAYS[bestKey];
+      const waNum = cfg.whatsappNumber || '91XXXXXXXXXX';
+      const waMsg = `Hi Kusumaa, I took the Oneness Alchemy self-check and it recommended ${rec.name}. I'd love to explore a session.`;
+      const waHref = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+
+      quizEl.innerHTML = `
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:100%"></div></div>
+        <div class="quiz-result">
+          <p class="eyebrow" style="margin-bottom:0.45rem;">✦ Your Gentle Starting Pathway</p>
+          <h3 class="h2" style="font-size:clamp(1.45rem,2.6vw,2rem);margin-bottom:0.7rem;">${rec.name}</h3>
+          <p style="margin:0 0 1.4rem;color:var(--oa-ink-body);">${rec.desc}</p>
+          <div class="btn-row">
+            <a href="${rec.href}" class="btn btn--primary">Explore ${rec.name} &rarr;</a>
+            <a href="${waHref}" target="_blank" rel="noopener" class="btn btn--whatsapp">Discuss on WhatsApp</a>
+            <button type="button" class="btn btn--secondary" id="oa-quiz-reset">Retake Self-Check</button>
+          </div>
+        </div>
+      `;
+      announcer.textContent = `Recommended starting pathway: ${rec.name}.`;
+      document.getElementById('oa-quiz-reset')?.addEventListener('click', () => {
+        step = 0;
+        Object.keys(scores).forEach((k) => delete scores[k]);
+        renderStep();
+      });
+    };
+
+    renderStep();
+  }
+
+  /* ---- 5. INR / USD Currency Switcher ---- */
+  const currencyBtns = document.querySelectorAll('.currency-btn[data-currency]');
+  if (currencyBtns.length && cfg.pricing) {
+    const applyCurrency = (code) => {
+      const p = cfg.pricing[code];
+      if (!p) return;
+      currencyBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.currency === code)));
+      document.querySelectorAll('[data-price-key]').forEach((el) => {
+        const key = el.dataset.priceKey;
+        if (p[key]) el.textContent = p[key];
+      });
+      announcer.textContent = `Showing session fees in ${code === 'INR' ? 'Indian Rupees' : 'US Dollars'}.`;
+    };
+    currencyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyCurrency(btn.dataset.currency));
+    });
+  }
+
+  /* ---- 6. Interactive 4-4-6 Calm Breathwork Pacer ---- */
+  const breathWidget = document.querySelector('[data-breath-widget]');
+  if (breathWidget) {
+    const orb = breathWidget.querySelector('.breath-orb');
+    const phaseEl = breathWidget.querySelector('.breath-phase-label');
+    const countEl = breathWidget.querySelector('.breath-count');
+    const toggleBtn = breathWidget.querySelector('[data-breath-toggle]');
+    const resetBtn = breathWidget.querySelector('[data-breath-reset]');
+
+    const PHASES = [
+      { key: 'inhale', label: 'Inhale', secs: 4 },
+      { key: 'hold', label: 'Hold Softly', secs: 4 },
+      { key: 'exhale', label: 'Exhale Slowly', secs: 6 }
+    ];
+
+    let running = false;
+    let phaseIdx = 0;
+    let remaining = PHASES[0].secs;
+    let timerId = null;
+
+    const renderBreath = () => {
+      const cur = PHASES[phaseIdx];
+      orb.dataset.phase = running ? cur.key : 'idle';
+      phaseEl.textContent = running ? cur.label : 'Ready';
+      countEl.textContent = running ? `${remaining}s` : '4·4·6';
+      toggleBtn.textContent = running ? 'Pause Practice' : 'Begin 60s Calm Breath';
+    };
+
+    const tick = () => {
+      if (!running) return;
+      remaining -= 1;
+      if (remaining <= 0) {
+        phaseIdx = (phaseIdx + 1) % PHASES.length;
+        remaining = PHASES[phaseIdx].secs;
+      }
+      renderBreath();
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      running = !running;
+      if (running) {
+        renderBreath();
+        timerId = setInterval(tick, 1000);
+      } else {
+        clearInterval(timerId);
+        renderBreath();
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      running = false;
+      clearInterval(timerId);
+      phaseIdx = 0;
+      remaining = PHASES[0].secs;
+      renderBreath();
+    });
+
+    renderBreath();
   }
 })();

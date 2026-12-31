@@ -1487,3 +1487,308 @@ a {
   flex-shrink: 0;
   margin-top: 0.05rem;
 }
+
+
+/* ==========================================================================
+   Enhancement Components: Pathway Quiz, Packages Currency Toggle,
+   4-4-6 Calm Breathwork Pacer, Long-Form Articles & Brand Kit Gallery
+   ========================================================================== */
+
+/* ---- Interactive Pathway Self-Check Quiz ---- */
+.quiz-shell {
+  background: var(--oa-surface);
+  border: 1px solid var(--oa-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.6rem, 4vw, 2.75rem);
+  box-shadow: var(--oa-shadow-md);
+}
+
+.quiz-progress-bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--oa-lavender-tint);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, var(--oa-amethyst), var(--oa-lavender-accent));
+  border-radius: var(--radius-pill);
+  transform-origin: left center;
+  transition: width var(--dur-base) var(--ease-calm);
+}
+
+.quiz-step-meta {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oa-ink-muted);
+  margin: 0 0 0.5rem;
+}
+
+.quiz-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+  line-height: 1.3;
+  color: var(--oa-ink-dark);
+  margin: 0 0 1.25rem;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.quiz-opt-btn {
+  width: 100%;
+  text-align: left;
+  min-block-size: 52px;
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--oa-border);
+  background: var(--oa-cream);
+  color: var(--oa-ink-dark);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-calm);
+}
+
+.quiz-opt-btn:hover {
+  border-color: var(--oa-amethyst);
+  background: var(--oa-lavender-tint);
+  transform: translateY(-1px);
+}
+
+.quiz-result {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(228, 216, 245, 0.42), rgba(245, 224, 238, 0.36));
+  border: 1px solid var(--oa-border-strong);
+}
+
+/* ---- Ways to Work Together Packages & Currency Toggle ---- */
+.currency-toggle {
+  display: inline-flex;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--oa-surface);
+  border: 1px solid var(--oa-border-strong);
+  box-shadow: var(--oa-shadow-sm);
+  margin-top: 1.25rem;
+}
+
+.currency-btn {
+  min-block-size: 40px;
+  padding: 0.45rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--oa-ink-body);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.currency-btn[aria-pressed="true"] {
+  background: var(--oa-amethyst);
+  color: #FFFFFF;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-card--featured {
+  border: 2px solid var(--oa-amethyst);
+  background: linear-gradient(180deg, #FFFFFF, rgba(244, 236, 251, 0.65));
+  box-shadow: var(--oa-shadow-md);
+}
+
+.price-figure {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  line-height: 1.1;
+  color: var(--oa-amethyst-deep);
+  margin: 0.65rem 0 0.25rem;
+}
+
+.price-note {
+  font-size: 0.85rem;
+  color: var(--oa-ink-muted);
+  margin: 0 0 1.2rem;
+}
+
+.pricing-card .btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* ---- Interactive 4-4-6 Calm Breathwork Pacer ---- */
+.breath-card {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  background: var(--oa-surface);
+  border: 1px solid var(--oa-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  box-shadow: var(--oa-shadow-md);
+}
+
+@media (max-width: 680px) {
+  .breath-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .breath-card .btn-row {
+    justify-content: center;
+  }
+}
+
+.breath-stage {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+}
+
+.breath-orb {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #FFFFFF, var(--oa-lavender-soft) 58%, var(--oa-peach-soft));
+  border: 2px solid rgba(102, 72, 148, 0.35);
+  box-shadow: 0 12px 34px rgba(102, 72, 148, 0.16);
+  display: grid;
+  place-items: center;
+  transform: scale(1);
+  transition: transform 4s ease-in-out;
+  will-change: transform;
+}
+
+.breath-orb[data-phase="inhale"] {
+  transform: scale(1.34);
+  transition-duration: 4s;
+}
+
+.breath-orb[data-phase="hold"] {
+  transform: scale(1.34);
+  transition-duration: 0.3s;
+}
+
+.breath-orb[data-phase="exhale"] {
+  transform: scale(0.92);
+  transition-duration: 6s;
+}
+
+.breath-readout {
+  text-align: center;
+  pointer-events: none;
+}
+
+.breath-phase-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--oa-amethyst-deep);
+}
+
+.breath-count {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--oa-ink-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath-orb,
+  .breath-orb[data-phase="inhale"],
+  .breath-orb[data-phase="hold"],
+  .breath-orb[data-phase="exhale"] {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- Long-Form Editorial Articles & Brand Kit ---- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--oa-ink-muted);
+  margin-bottom: 1.25rem;
+}
+
+.article-prose {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+.article-prose h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 600;
+  color: var(--oa-ink-dark);
+  margin: 2.2rem 0 0.8rem;
+}
+
+.article-prose p {
+  color: var(--oa-ink-body);
+  margin: 0 0 1.15rem;
+}
+
+.article-prose ul {
+  margin: 0 0 1.35rem;
+  padding-inline-start: 1.3rem;
+  color: var(--oa-ink-body);
+}
+
+.article-prose li {
+  margin-bottom: 0.55rem;
+}
+
+.kit-grid-hl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 1.25rem;
+}
+
+.kit-tile {
+  background: var(--oa-surface);
+  border: 1px solid var(--oa-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--oa-shadow-sm);
+}
+
+.kit-tile img {
+  margin-inline: auto;
+  border-radius: var(--radius-sm);
+}
+
+.kit-tile--circle img {
+  border-radius: 50%;
+  width: 112px;
+  height: 112px;
+}
+
+.kit-dl {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
