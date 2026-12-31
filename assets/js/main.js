@@ -1,30 +1,57 @@
 /* ==========================================================================
-   Oneness Alchemy — Interactive Runtime
-   - Centralized WhatsApp/Calendly hydration from window.ONENESS_CONFIG
-   - Auto-measuring responsive Popover Navigation + accessible Services submenu
+   Oneness Alchemy — Interactive Runtime (Wave 1 Polished)
+   - Safe WhatsApp activation + smart scroll hide (never overlaps hero/footer)
+   - Auto-measuring Popover Navigation + Escape key close on Services dropdown
    - GPU-composited scroll reveals respecting prefers-reduced-motion
-   - Accessible :user-invalid + ARIA live-region form validation + PDF reveal
-   - Interactive 5-Question Healing Pathway Self-Check Quiz
+   - Honest accessible :user-invalid + ARIA form handling + instant PDF unlock
+   - Interactive 4-Question Pathway Quiz with clean button layout
    - Accessible INR / USD Currency Switcher
-   - Interactive 4-4-6 Calm Breathwork Pacer
+   - Interactive 4·4·6 Calm Breathwork Pacer
    ========================================================================== */
 (() => {
   const cfg = window.ONENESS_CONFIG || {};
+  const hasRealWa = Boolean(cfg.whatsappNumber && /^\d{10,15}$/.test(String(cfg.whatsappNumber).trim()));
 
-  /* ---- 0. Centralized WhatsApp & Calendly Hydration ---- */
-  if (cfg.whatsappNumber) {
-    const waBase = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(
-      cfg.defaultWhatsappMessage || 'Hi Kusumaa, I visited Oneness Alchemy.'
-    )}`;
-    document.querySelectorAll('a[data-wa-link]').forEach((a) => {
-      const customMsg = a.dataset.waMessage;
-      a.href = customMsg
-        ? `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(customMsg)}`
-        : waBase;
-    });
+  /* ---- 0. Safe WhatsApp Hydration & Smart Overlap Prevention ---- */
+  document.querySelectorAll('a[data-wa-link]').forEach((a) => {
+    if (!hasRealWa) {
+      // Hide floating pill / footer WhatsApp link; convert secondary CTA buttons cleanly to Contact page
+      if (a.classList.contains('wa-float') || a.closest('.footer-links')) {
+        a.hidden = true;
+        if (a.closest('.footer-links')) a.parentElement.hidden = true;
+      } else if (a.dataset.waFallbackHref) {
+        a.href = a.dataset.waFallbackHref;
+        a.removeAttribute('target');
+        a.textContent = a.dataset.waFallbackLabel || 'Send a Confidential Enquiry';
+      } else {
+        a.hidden = true;
+      }
+      return;
+    }
+
+    const customMsg = a.dataset.waMessage || cfg.defaultWhatsappMessage || 'Hi Kusumaa, I visited Oneness Alchemy.';
+    a.href = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(customMsg)}`;
+  });
+
+  // When WhatsApp IS enabled, hide the floating pill while Hero or Footer is visible so it never overlaps text
+  const waFloat = document.querySelector('.wa-float');
+  if (waFloat && hasRealWa && 'IntersectionObserver' in window) {
+    const avoidTargets = document.querySelectorAll('.hero, .page-hero, .site-footer, .cta-banner');
+    const visibleSet = new Set();
+    const waIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) visibleSet.add(e.target);
+          else visibleSet.delete(e.target);
+        });
+        waFloat.classList.toggle('is-hidden-smart', visibleSet.size > 0);
+      },
+      { threshold: 0.15 }
+    );
+    avoidTargets.forEach((t) => waIo.observe(t));
   }
 
-  /* ---- 1. Responsive Site Navigation (Modern Web Guidance) ---- */
+  /* ---- 1. Responsive Site Navigation + Escape Key Support ---- */
   const header = document.querySelector('.site-header');
   const inner = header?.querySelector('.header-inner');
   const menu = document.getElementById('site-menu');
@@ -112,6 +139,21 @@
         else hoverPreview = false;
       });
 
+      // Explicit Escape dismissal for keyboard users in both wide & narrow layouts
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (header.classList.contains('is-wide') && submenu.matches(':popover-open')) {
+          hoverPreview = false;
+          try { submenu.hidePopover(); } catch (_) {}
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.focus();
+        } else if (!header.classList.contains('is-wide') && !submenu.hidden) {
+          submenu.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.focus();
+        }
+      });
+
       dropdownLi.addEventListener('pointerenter', (e) => {
         if (!header.classList.contains('is-wide')) return;
         if (e.pointerType === 'touch' || !window.matchMedia('(hover: hover)').matches) return;
@@ -160,12 +202,12 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
     reveals.forEach((el) => io.observe(el));
   }
 
-  /* ---- 3. Accessible :user-invalid + ARIA Form Validation + Serverless Submit ---- */
+  /* ---- 3. Accessible :user-invalid + Honest Form Handling ---- */
   const announcer = document.createElement('div');
   announcer.setAttribute('aria-live', 'polite');
   announcer.classList.add('visually-hidden');
@@ -275,15 +317,17 @@
           submitBtn.textContent = 'Sending…';
         }
 
+        let delivered = false;
         if (cfg.formEndpoint) {
           try {
             const fd = new FormData(form);
             if (cfg.web3formsAccessKey) fd.append('access_key', cfg.web3formsAccessKey);
-            await fetch(cfg.formEndpoint, {
+            const res = await fetch(cfg.formEndpoint, {
               method: 'POST',
               body: fd,
               headers: { Accept: 'application/json' }
             });
+            delivered = res.ok;
           } catch (_) {}
         }
 
@@ -295,6 +339,12 @@
         const statusId = form.dataset.status;
         const statusEl = statusId ? document.getElementById(statusId) : null;
         if (statusEl) {
+          const deliveredMsg = statusEl.querySelector('[data-delivered-msg]');
+          const fallbackMsg = statusEl.querySelector('[data-fallback-msg]');
+          if (deliveredMsg && fallbackMsg) {
+            deliveredMsg.hidden = !delivered;
+            fallbackMsg.hidden = delivered;
+          }
           statusEl.hidden = false;
           announcer.textContent = statusEl.textContent.trim();
         }
@@ -356,12 +406,12 @@
       'inner-child': {
         name: 'Inner Child Healing',
         href: 'inner-child-healing/',
-        desc: 'Your answers point gently toward unmet childhood needs still shaping how you seek safety, approval, and love today. Reparenting your younger self restores deep, effortless self-worth.'
+        desc: 'Your reflections point gently toward unmet childhood needs still shaping how you seek safety, approval, and love today. Reparenting your younger self restores quiet, effortless self-worth.'
       },
       'inner-critic': {
         name: 'Inner Critic Healing',
         href: 'inner-critic-healing/',
-        desc: 'You carry a heavy internal standard that rarely lets you rest. Softening that protective inner critic into grounded self-compassion will bring huge relief and quiet confidence.'
+        desc: 'You carry a heavy internal standard that rarely lets you rest. Softening that protective inner critic into grounded self-compassion brings huge relief and steady confidence.'
       },
       trauma: {
         name: 'Trauma Recovery Healing',
@@ -403,7 +453,7 @@
         <p class="quiz-step-meta">Reflection ${step + 1} of ${QUESTIONS.length}</p>
         <h3 class="quiz-question">${qObj.q}</h3>
         <div class="quiz-options">
-          ${qObj.opts.map((o, idx) => `<button type="button" class="quiz-opt-btn" data-key="${o.key}" data-idx="${idx}">${o.text}</button>`).join('')}
+          ${qObj.opts.map((o) => `<button type="button" class="quiz-opt-btn" data-key="${o.key}">${o.text}</button>`).join('')}
         </div>
       `;
       quizEl.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
@@ -424,9 +474,9 @@
     const renderResult = () => {
       const bestKey = Object.entries(scores).sort((a, b) => b[1] - a[1])[0]?.[0] || 'inner-child';
       const rec = PATHWAYS[bestKey];
-      const waNum = cfg.whatsappNumber || '91XXXXXXXXXX';
-      const waMsg = `Hi Kusumaa, I took the Oneness Alchemy self-check and it recommended ${rec.name}. I'd love to explore a session.`;
-      const waHref = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+      const secondaryBtn = hasRealWa
+        ? `<a href="https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(`Hi Kusumaa, I took the Oneness Alchemy self-check and it recommended ${rec.name}. I'd love to explore a session.`)}" target="_blank" rel="noopener" class="btn btn--whatsapp">Discuss on WhatsApp</a>`
+        : `<a href="${cfg.calendlyUrl || 'https://calendly.com/onenessalchemy/30min'}" target="_blank" rel="noopener" class="btn btn--secondary">Book Free 30-Min Call</a>`;
 
       quizEl.innerHTML = `
         <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:100%"></div></div>
@@ -436,8 +486,10 @@
           <p style="margin:0 0 1.4rem;color:var(--oa-ink-body);">${rec.desc}</p>
           <div class="btn-row">
             <a href="${rec.href}" class="btn btn--primary">Explore ${rec.name} &rarr;</a>
-            <a href="${waHref}" target="_blank" rel="noopener" class="btn btn--whatsapp">Discuss on WhatsApp</a>
-            <button type="button" class="btn btn--secondary" id="oa-quiz-reset">Retake Self-Check</button>
+            ${secondaryBtn}
+          </div>
+          <div>
+            <button type="button" class="quiz-retake-btn" id="oa-quiz-reset">&larr; Retake Self-Check</button>
           </div>
         </div>
       `;

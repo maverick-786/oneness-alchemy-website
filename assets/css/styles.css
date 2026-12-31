@@ -82,7 +82,7 @@ a {
 
 .section {
   position: relative;
-  padding-block: clamp(3.75rem, 7vw, 6rem);
+  padding-block: clamp(2.85rem, 5.2vw, 4.5rem);
 }
 
 .section--tint {
@@ -554,7 +554,7 @@ a {
    ========================================================================== */
 .hero {
   position: relative;
-  padding-block: clamp(3.5rem, 7vw, 6.25rem);
+  padding-block: clamp(2.4rem, 5.5vw, 4.75rem);
   background:
     radial-gradient(circle at 82% 24%, rgba(228, 216, 245, 0.72), transparent 48%),
     radial-gradient(circle at 14% 78%, rgba(249, 221, 197, 0.58), transparent 44%),
@@ -635,12 +635,17 @@ a {
   .hero-grid {
     grid-template-columns: 1fr;
     text-align: left;
+    gap: 2rem;
   }
   .hero-visual {
-    order: -1;
+    order: 0;
   }
   .hero-emblem-stage {
-    width: min(74vw, 270px);
+    width: min(56vw, 210px);
+  }
+  .hero-trust {
+    margin-top: 1.4rem;
+    padding-top: 1rem;
   }
 }
 
@@ -1791,4 +1796,174 @@ a {
   margin-top: 0.75rem;
   font-size: 0.82rem;
   font-weight: 500;
+}
+
+
+/* ==========================================================================
+   Wave 1 Audit Polish: Balanced 8-Card Service Grid, Unified Alchemy Pillars,
+   SVG Icons, Aligned Pricing, Clean Quiz Retake, Smart Floating WhatsApp
+   ========================================================================== */
+.grid-services {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+@media (max-width: 1120px) {
+  .grid-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .grid-services {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Harmonize varied service illustrations with a cohesive soft editorial veil */
+.service-card-media {
+  position: relative;
+}
+
+.service-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(253, 246, 238, 0.08), rgba(102, 72, 148, 0.14));
+  pointer-events: none;
+}
+
+.service-card-media img {
+  filter: saturate(0.86) contrast(0.98);
+}
+
+.service-card-body .h3 {
+  min-block-size: 2.6em;
+  display: flex;
+  align-items: flex-start;
+  font-size: 1.18rem;
+}
+
+.service-card--guide {
+  background: linear-gradient(155deg, rgba(228, 216, 245, 0.58), rgba(245, 224, 238, 0.52) 60%, rgba(253, 246, 238, 0.92));
+  border: 1.5px dashed var(--oa-border-strong);
+  padding: 1.75rem 1.5rem;
+  justify-content: center;
+}
+
+/* Bespoke Fine-Line Brand SVG Icons (Replacing Raw OS Emojis) */
+.oa-icon-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--oa-lavender-tint);
+  border: 1px solid rgba(184, 134, 45, 0.28);
+  color: var(--oa-amethyst-deep);
+  flex-shrink: 0;
+}
+
+.oa-icon-badge svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Unified Heal · Align · Manifest Section */
+.pillar-stack {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.pillar-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem 1.3rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--oa-border);
+  box-shadow: var(--oa-shadow-sm);
+}
+
+.pillar-row h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--oa-ink-dark);
+  margin: 0 0 0.25rem;
+}
+
+.pillar-row p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--oa-ink-body);
+}
+
+/* Subtle Flow Ring inside The Alchemy Orb */
+.alchemy-orb::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(102, 72, 148, 0.26);
+  pointer-events: none;
+}
+
+/* Aligned Pricing Baselines */
+.pricing-card .h3 {
+  min-block-size: 1.35em;
+}
+
+.pricing-card .price-note {
+  min-block-size: 2.6em;
+}
+
+/* Clean Quiz Result Footer Link */
+.quiz-retake-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  padding: 0.35rem 0;
+  border: none;
+  background: transparent;
+  color: var(--oa-ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.quiz-retake-btn:hover {
+  color: var(--oa-amethyst-deep);
+}
+
+/* Ensure non-interactive table region never shows pointer cursor */
+.table-wrapper {
+  cursor: default;
+}
+
+/* Smart Floating WhatsApp Clearance & Hide State */
+.site-footer {
+  padding-bottom: 5rem;
+}
+
+.wa-float.is-hidden-smart {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 12px, 0);
+}
+
+.wa-float[hidden],
+[data-wa-link][hidden] {
+  display: none !important;
 }
