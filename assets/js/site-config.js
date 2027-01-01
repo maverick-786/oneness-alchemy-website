@@ -3,10 +3,8 @@
    Edit these values once to activate live WhatsApp, email delivery & fees.
    ========================================================================== */
 window.ONENESS_CONFIG = {
-  // Replace "" with Kusumaa's WhatsApp Business number (digits only with country code,
-  // e.g. "919876543210"). When empty or placeholder, WhatsApp buttons hide gracefully
-  // so visitors never hit a broken chat link.
-  whatsappNumber: "",
+  // Kusumaa's live WhatsApp Business number (digits only with country code).
+  whatsappNumber: "919392675156",
   defaultWhatsappMessage:
     "Hi Kusumaa, I visited Oneness Alchemy and have a quick question before booking a session.",
 

@@ -336,6 +336,13 @@
           submitBtn.textContent = origLabel;
         }
 
+        const fdPreview = new FormData(form);
+        const senderName = String(fdPreview.get('name') || '').trim();
+        const senderEmail = String(fdPreview.get('email') || '').trim();
+        const topicEl = form.querySelector('select[name="topic"]');
+        const senderTopic = topicEl?.selectedOptions?.[0]?.textContent?.trim() || String(fdPreview.get('topic') || '').trim();
+        const senderMsg = String(fdPreview.get('message') || '').trim();
+
         const statusId = form.dataset.status;
         const statusEl = statusId ? document.getElementById(statusId) : null;
         if (statusEl) {
@@ -344,6 +351,17 @@
           if (deliveredMsg && fallbackMsg) {
             deliveredMsg.hidden = !delivered;
             fallbackMsg.hidden = delivered;
+          }
+          const waEnquiryBtn = statusEl.querySelector('[data-wa-enquiry-btn]');
+          if (waEnquiryBtn && hasRealWa) {
+            const composed = [
+              `Hi Kusumaa, I'm ${senderName || 'reaching out'} via Oneness Alchemy.`,
+              senderTopic ? `Focus Area: ${senderTopic}` : '',
+              senderEmail ? `Email: ${senderEmail}` : '',
+              senderMsg ? `Message: ${senderMsg}` : ''
+            ].filter(Boolean).join('\n');
+            waEnquiryBtn.href = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(composed)}`;
+            waEnquiryBtn.hidden = false;
           }
           statusEl.hidden = false;
           announcer.textContent = statusEl.textContent.trim();
