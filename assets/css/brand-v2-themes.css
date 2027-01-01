@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Oneness Alchemy 2.0 — Switchable Brand Color Systems (WCAG 2.2 AA Verified)
+   Drop-in overrides for tokens.css:
+     - [data-oa-brand="emerald"]  -> Direction A: Sacred Terracotta & Emerald Alchemy (CMO Pick)
+     - [data-oa-brand="indigo"]   -> Direction B: Midnight Indigo & Molten Gold
+     - [data-oa-brand="mulberry"] -> Direction C: Velvet Fig & Sandstone 2.0
+   ========================================================================== */
+
+/* Direction A (CMO #1 Pick): Sacred Terracotta & Emerald Alchemy */
+html[data-oa-brand="emerald"] {
+  --oa-cream: #FAF5EE;
+  --oa-cream-deep: #F1E6D6;
+  --oa-surface: #FFFFFF;
+  --oa-surface-glass: rgba(255, 253, 249, 0.88);
+  --oa-blush: #F3E5D8;
+  --oa-lavender-soft: #DCE8E0;
+  --oa-lavender-tint: #EBF2ED;
+  --oa-peach-soft: #F3D9C6;
+  --oa-sage-soft: #D6E6DB;
+
+  --oa-ink-dark: #163832;
+  --oa-ink-body: #364A46;
+  --oa-ink-muted: #536661;
+  --oa-amethyst: #9E4A36;
+  --oa-amethyst-deep: #163832;
+  --oa-lavender-accent: #B35A43;
+  --oa-sage-ink: #1D4A36;
+  --oa-gold: #B6862C;
+  --oa-gold-light: #E8C97E;
+  --oa-gold-soft: #E8C97E;
+
+  --oa-border: rgba(22, 56, 50, 0.15);
+  --oa-border-strong: rgba(158, 74, 54, 0.36);
+  --oa-shadow-sm: 0 4px 16px rgba(22, 56, 50, 0.06);
+  --oa-shadow-md: 0 12px 34px rgba(22, 56, 50, 0.09);
+  --oa-shadow-lg: 0 22px 54px rgba(22, 56, 50, 0.12);
+}
+
+/* Direction B: Midnight Indigo & Molten Gold */
+html[data-oa-brand="indigo"] {
+  --oa-cream: #FBF8F3;
+  --oa-cream-deep: #F1ECE3;
+  --oa-surface: #FFFFFF;
+  --oa-surface-glass: rgba(255, 254, 251, 0.88);
+  --oa-blush: #EAEFF7;
+  --oa-lavender-soft: #DFE6F3;
+  --oa-lavender-tint: #EDF1F9;
+  --oa-peach-soft: #F5E6C8;
+  --oa-sage-soft: #DDE8E2;
+
+  --oa-ink-dark: #161C33;
+  --oa-ink-body: #39415A;
+  --oa-ink-muted: #59627D;
+  --oa-amethyst: #29376B;
+  --oa-amethyst-deep: #161C33;
+  --oa-lavender-accent: #8F6116;
+  --oa-sage-ink: #1F4E3D;
+  --oa-gold: #9A6B19;
+  --oa-gold-light: #E5BE67;
+  --oa-gold-soft: #E5BE67;
+
+  --oa-border: rgba(22, 28, 51, 0.15);
+  --oa-border-strong: rgba(41, 55, 107, 0.36);
+  --oa-shadow-sm: 0 4px 16px rgba(22, 28, 51, 0.06);
+  --oa-shadow-md: 0 12px 34px rgba(22, 28, 51, 0.09);
+  --oa-shadow-lg: 0 22px 54px rgba(22, 28, 51, 0.12);
+}
+
+/* Direction C: Velvet Fig & Sandstone 2.0 */
+html[data-oa-brand="mulberry"] {
+  --oa-cream: #FAF4EC;
+  --oa-cream-deep: #F1E5DC;
+  --oa-surface: #FFFFFF;
+  --oa-surface-glass: rgba(255, 253, 250, 0.88);
+  --oa-blush: #F3E4EA;
+  --oa-lavender-soft: #EAD9E2;
+  --oa-lavender-tint: #F6ECF1;
+  --oa-peach-soft: #F4DCCB;
+  --oa-sage-soft: #DCE7DE;
+
+  --oa-ink-dark: #2D142C;
+  --oa-ink-body: #4E374C;
+  --oa-ink-muted: #6C546A;
+  --oa-amethyst: #6E2C50;
+  --oa-amethyst-deep: #4A1C37;
+  --oa-lavender-accent: #8E3F69;
+  --oa-sage-ink: #274C34;
+  --oa-gold: #B78428;
+  --oa-gold-light: #E8C57B;
+  --oa-gold-soft: #E8C57B;
+
+  --oa-border: rgba(110, 44, 80, 0.16);
+  --oa-border-strong: rgba(110, 44, 80, 0.36);
+  --oa-shadow-sm: 0 4px 16px rgba(45, 20, 44, 0.06);
+  --oa-shadow-md: 0 12px 34px rgba(45, 20, 44, 0.09);
+  --oa-shadow-lg: 0 22px 54px rgba(45, 20, 44, 0.12);
+}
+
+/* Harmonize Fluidic & Theme Accents */
+html[data-oa-brand] .liquid-morph-blob {
+  background: radial-gradient(circle at 30% 25%, #FFFFFF, var(--oa-lavender-soft) 58%, var(--oa-blush) 100%) !important;
+}
+
+html[data-oa-brand] .liquid-breath-halo {
+  background: radial-gradient(circle at 35% 30%, var(--oa-lavender-soft), var(--oa-blush) 58%, var(--oa-peach-soft));
+}
+
+html[data-oa-brand] .lotus-dial-shell {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), var(--oa-lavender-tint)) !important;
+}
+
+html[data-oa-brand] .alchemy-slider-panel {
+  background: linear-gradient(135deg, var(--oa-lavender-tint), var(--oa-cream)) !important;
+}
+
+html[data-oa-brand] .preview-switcher-bar {
+  background: #141218;
+}
+
+.brand-v2-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 246, 238, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FDF6EE;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.brand-v2-pill-btn:hover {
+  border-color: #E8C97E;
+  background: rgba(232, 201, 126, 0.16);
+}
+
+.brand-v2-pill-btn.is-active {
+  background: #FAF5EE;
+  color: #141218;
+  border-color: #E8C97E;
+  font-weight: 600;
+}
+
+.brand-v2-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
