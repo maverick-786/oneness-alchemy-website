@@ -1,40 +1,41 @@
 /* ==========================================================================
-   Oneness Alchemy — Stage 2 Design System Tokens
+   Oneness Alchemy 2.0 — Sacred Terracotta & Emerald Alchemy Design Tokens
    All foreground/background pairings verified against WCAG 2.2 AA (>= 4.5:1)
    ========================================================================== */
 :root {
   /* Surfaces */
-  --oa-cream: #FDF6EE;
-  --oa-cream-deep: #F7ECE0;
+  --oa-cream: #FAF5EE;
+  --oa-cream-deep: #F1E6D6;
   --oa-surface: #FFFFFF;
-  --oa-surface-glass: rgba(255, 255, 255, 0.86);
-  --oa-blush: #F5E0EE;
-  --oa-lavender-soft: #E4D8F5;
-  --oa-lavender-tint: #F4ECFB;
-  --oa-peach-soft: #F9DDC5;
-  --oa-sage-soft: #D7E6D9;
+  --oa-surface-glass: rgba(255, 253, 249, 0.88);
+  --oa-blush: #F3E5D8;
+  --oa-lavender-soft: #DCE8E0;
+  --oa-lavender-tint: #EBF2ED;
+  --oa-peach-soft: #F3D9C6;
+  --oa-sage-soft: #D6E6DB;
 
   /* Ink & Brand Accents (WCAG 2.2 AA+ Verified) */
-  --oa-ink-dark: #2E1F3E;
-  --oa-ink-body: #4E3963;
-  --oa-ink-muted: #66507C;
-  --oa-amethyst: #664894;
-  --oa-amethyst-deep: #4D3374;
-  --oa-lavender-accent: #7A56AD;
-  --oa-sage-ink: #2F5036;
-  --oa-gold: #B8862D;
-  --oa-gold-light: #E8C170;
+  --oa-ink-dark: #163832;
+  --oa-ink-body: #364A46;
+  --oa-ink-muted: #536661;
+  --oa-amethyst: #9E4A36;
+  --oa-amethyst-deep: #163832;
+  --oa-lavender-accent: #B35A43;
+  --oa-sage-ink: #1D4A36;
+  --oa-gold: #B6862C;
+  --oa-gold-light: #E8C97E;
+  --oa-gold-soft: #E8C97E;
   --oa-error: #B42318;
   --oa-error-bg: #FEF3F2;
-  --oa-success: #2B5935;
-  --oa-success-bg: #ECF6EE;
+  --oa-success: #1D4A36;
+  --oa-success-bg: #EBF5EE;
 
   /* Borders & Elevation */
-  --oa-border: rgba(102, 72, 148, 0.16);
-  --oa-border-strong: rgba(102, 72, 148, 0.34);
-  --oa-shadow-sm: 0 4px 16px rgba(46, 31, 62, 0.05);
-  --oa-shadow-md: 0 12px 34px rgba(46, 31, 62, 0.08);
-  --oa-shadow-lg: 0 22px 54px rgba(46, 31, 62, 0.11);
+  --oa-border: rgba(22, 56, 50, 0.15);
+  --oa-border-strong: rgba(158, 74, 54, 0.36);
+  --oa-shadow-sm: 0 4px 16px rgba(22, 56, 50, 0.06);
+  --oa-shadow-md: 0 12px 34px rgba(22, 56, 50, 0.09);
+  --oa-shadow-lg: 0 22px 54px rgba(22, 56, 50, 0.12);
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;

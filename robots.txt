@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /brand-kit/
-Disallow: /preview/
 
 Sitemap: https://maverick-786.github.io/oneness-alchemy-website/sitemap.xml

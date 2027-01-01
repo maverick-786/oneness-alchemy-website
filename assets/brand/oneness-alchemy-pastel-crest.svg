@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Oneness Alchemy Pastel Orb Crest">
   <defs>
     <linearGradient id="orbGrad" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#DDD0F4"/>
-      <stop offset="52%" stop-color="#F3DCEB"/>
-      <stop offset="100%" stop-color="#F7D5B9"/>
+      <stop offset="0%" stop-color="#DCE8E0"/>
+      <stop offset="52%" stop-color="#F1E6D6"/>
+      <stop offset="100%" stop-color="#F3D9C6"/>
     </linearGradient>
     <linearGradient id="deepGold" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#B9872F"/>
@@ -22,7 +22,7 @@
 
   <!-- Amethyst & Gold Monoline Rising Phoenix -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#5D3E87">
+    <g stroke="#163832">
       <path d="M119 124 C95 113 71 91 59 61 C75 81 95 97 118 107" stroke-width="3.0"/>
       <path d="M117 129 C90 123 66 105 52 80 C70 97 91 110 116 117" stroke-width="2.6"/>
       <path d="M118 135 C93 135 72 123 58 103 C76 116 95 123 117 126" stroke-width="2.3"/>
@@ -42,9 +42,9 @@
   </g>
 
   <!-- Sage-Green & Gold Lotus Blossom at Base -->
-  <g fill="#FDF6EE" fill-opacity="0.7" stroke-width="2.6" stroke-linejoin="round">
-    <path d="M128 236 C109 234 94 224 88 213 C103 211 117 219 128 236 Z" stroke="#6E9A72"/>
-    <path d="M128 236 C147 234 162 224 168 213 C153 211 139 219 128 236 Z" stroke="#6E9A72"/>
+  <g fill="#FAF5EE" fill-opacity="0.7" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M128 236 C109 234 94 224 88 213 C103 211 117 219 128 236 Z" stroke="#9E4A36"/>
+    <path d="M128 236 C147 234 162 224 168 213 C153 211 139 219 128 236 Z" stroke="#9E4A36"/>
     <path d="M128 236 C113 226 106 211 108 198 C120 204 126 217 128 236 Z" stroke="url(#deepGold)"/>
     <path d="M128 236 C143 226 150 211 148 198 C136 204 130 217 128 236 Z" stroke="url(#deepGold)"/>
     <path d="M128 236 C118 221 118 204 128 191 C138 204 138 221 128 236 Z" stroke="url(#deepGold)"/>

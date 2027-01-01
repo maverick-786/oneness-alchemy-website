@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Oneness Alchemy — Fluidic UI/UX Runtime
+   Oneness Alchemy 2.0 — Fluidic UI/UX Runtime (Sacred Terracotta & Emerald)
    Powers:
-   1. Living Watercolor Aurora Canvas (cursor-responsive, reduced-motion safe)
+   1. Living Watercolor Aurora Canvas (Misty Eucalyptus, Sand Silk, Terracotta & Gold)
    2. 4·4·6 Breath-Sync Halo Toggle
-   3. Hero Emotional State Morphing Switcher (wired to live WhatsApp number)
+   3. Hero Emotional State Morphing Switcher (wired to live +91 93926 75156 WhatsApp)
    4. Interactive Blooming Lotus -> Phoenix Stage Dial (Heal · Align · Manifest)
-   5. Tactile Emotional Alchemy Slider (Old Survival Pattern -> Grounded Self)
+   5. Tactile Emotional Alchemy Slider (Old Survival Pattern -> Grounded Alchemy)
    ========================================================================== */
 (() => {
   const cfg = window.ONENESS_CONFIG || {};
@@ -18,14 +18,14 @@
   const STATES = {
     'inner-child': {
       eyebrow: '✦ Welcome to Oneness Alchemy · Inner Child & Reparenting',
-      title: 'A Transformative Journey Towards <em>Healing &amp; Self&#8209;Discovery</em>',
-      desc: 'Reconnect with your true self. Guided by Kusumaa Kanumuri—where emotional healing, inner alignment, and intentional manifestation restore your calmest, most authentic self.',
+      title: 'Heal the Root. Reclaim Your Calm. <em>Rise Into Wholeness.</em>',
+      desc: 'Guided by Kusumaa Kanumuri (M.A. Psychology, BCPA Life Member UK, Complex IFS Coach)—a calm, deeply confidential sanctuary to unwind childhood wounds, align your inner world, and manifest with grounded clarity.',
       shift: 'From <strong>people-pleasing &amp; feeling never enough</strong> &rarr; to <strong>unconditional self-worth &amp; calm boundaries</strong>.',
       phase: 'Phase I · Heal',
       caption: 'Inner Child Safety',
       waMsg: 'Hi Kusumaa, I resonated with Inner Child Healing on Oneness Alchemy and would love to ask about a clarity call.',
-      blobBg: 'radial-gradient(circle at 30% 25%, #FFFFFF, #E4D8F5 56%, #F5E0EE 100%)',
-      orbs: ['rgba(228,216,245,0.62)', 'rgba(245,224,238,0.58)', 'rgba(249,221,197,0.48)']
+      blobBg: 'radial-gradient(circle at 30% 25%, #FFFFFF, #DCE8E0 56%, #F1E6D6 100%)',
+      orbs: ['rgba(220,232,224,0.68)', 'rgba(241,230,214,0.64)', 'rgba(243,217,198,0.46)']
     },
     'nervous-system': {
       eyebrow: '✦ Pathway · Trauma Recovery & Somatic Calm',
@@ -35,8 +35,8 @@
       phase: 'Phase I–II · Heal & Align',
       caption: 'Somatic Grounding',
       waMsg: 'Hi Kusumaa, I am feeling exhausted and constantly on edge and would like to explore Trauma Recovery / Mindfulness Coaching.',
-      blobBg: 'radial-gradient(circle at 30% 25%, #FFFFFF, #D7E6D9 56%, #E4D8F5 100%)',
-      orbs: ['rgba(215,230,217,0.68)', 'rgba(228,216,245,0.52)', 'rgba(253,246,238,0.62)']
+      blobBg: 'radial-gradient(circle at 30% 25%, #FFFFFF, #D6E6DB 58%, #EBF2ED 100%)',
+      orbs: ['rgba(214,230,219,0.74)', 'rgba(220,232,224,0.58)', 'rgba(232,201,126,0.34)']
     },
     'inner-critic': {
       eyebrow: '✦ Pathway · Inner Critic & Self-Worth Alchemy',
@@ -46,8 +46,8 @@
       phase: 'Phase II · Align',
       caption: 'Compassionate Ally',
       waMsg: 'Hi Kusumaa, I struggle with harsh self-criticism and perfectionism and would love to know more about Inner Critic Healing.',
-      blobBg: 'radial-gradient(circle at 30% 25%, #FFFFFF, #F9DDC5 56%, #F5E0EE 100%)',
-      orbs: ['rgba(249,221,197,0.65)', 'rgba(245,224,238,0.54)', 'rgba(232,193,112,0.36)']
+      blobBg: 'radial-gradient(circle at 30% 25%, #FFFFFF, #F3D9C6 56%, #F1E6D6 100%)',
+      orbs: ['rgba(243,217,198,0.68)', 'rgba(241,230,214,0.62)', 'rgba(232,201,126,0.40)']
     },
     'conscious-rise': {
       eyebrow: '✦ Pathway · Conscious Parenting & Manifestation',
@@ -57,8 +57,8 @@
       phase: 'Phase III · Manifest',
       caption: 'Phoenix Expansion',
       waMsg: 'Hi Kusumaa, I want to break generational patterns and explore Conscious Parenting / Manifestation Coaching.',
-      blobBg: 'radial-gradient(circle at 30% 25%, #FFFFFF, #F5E0EE 46%, #F3D999 100%)',
-      orbs: ['rgba(232,193,112,0.44)', 'rgba(228,216,245,0.60)', 'rgba(245,224,238,0.62)']
+      blobBg: 'radial-gradient(circle at 30% 25%, #FFFFFF, #F1E6D6 46%, #E8C97E 100%)',
+      orbs: ['rgba(232,201,126,0.48)', 'rgba(220,232,224,0.62)', 'rgba(243,217,198,0.52)']
     }
   };
 
@@ -200,7 +200,7 @@
         const rad = Math.min(W, H) * o.r * scale;
         const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
         grad.addColorStop(0, activeOrbs[i % activeOrbs.length]);
-        grad.addColorStop(1, 'rgba(253, 246, 238, 0)');
+        grad.addColorStop(1, 'rgba(250, 245, 238, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(cx, cy, rad, 0, Math.PI * 2);
@@ -211,8 +211,8 @@
       const gy = pointer.y * H;
       const gRad = Math.min(W, H) * 0.2;
       const gGrad = ctx.createRadialGradient(gx, gy, 0, gx, gy, gRad);
-      gGrad.addColorStop(0, 'rgba(232, 193, 112, 0.20)');
-      gGrad.addColorStop(1, 'rgba(232, 193, 112, 0)');
+      gGrad.addColorStop(0, 'rgba(232, 201, 126, 0.22)');
+      gGrad.addColorStop(1, 'rgba(232, 201, 126, 0)');
       ctx.fillStyle = gGrad;
       ctx.beginPath();
       ctx.arc(gx, gy, gRad, 0, Math.PI * 2);
@@ -233,7 +233,7 @@
         body: 'Like a lotus seed resting quietly in calm water, healing begins with safety—not force. We soothe your nervous system, hold space for trauma recovery and narcissistic abuse healing, and help protective parts feel seen without judgment.',
         badge: 'Stage I · Grounded Roots & Safety',
         chips: ['Trauma Recovery Healing', 'Narcissistic Abuse Coaching', 'Nervous System Calm'],
-        bg: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(228,216,245,0.52))',
+        bg: 'linear-gradient(135deg, rgba(255,255,255,0.96), rgba(220,232,224,0.58))',
         wa: 'Hi Kusumaa, I resonate with Stage 1 (Heal) and would love to book a complimentary 30-min call.',
         rot: { ol: -8, or: 8, ml: -4, mr: 4, center: 0.94, wOp: 0.08, wTr: 'scale(0.72) translateY(22px)' }
       },
@@ -243,7 +243,7 @@
         body: 'As safety grows, old conditioning softens naturally. Through compassionate IFS reparenting and everyday mindfulness, we dissolve perfectionism, people-pleasing, and parent guilt so your choices come from self-trust.',
         badge: 'Stage II · Unfolding Inner Alignment',
         chips: ['Inner Child Healing', 'Inner Critic Healing', 'Mindfulness Coaching'],
-        bg: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,224,238,0.58))',
+        bg: 'linear-gradient(135deg, rgba(255,255,255,0.96), rgba(241,230,214,0.62))',
         wa: 'Hi Kusumaa, I resonate with Stage 2 (Align — Inner Child & Inner Critic) and would love to chat.',
         rot: { ol: -36, or: 36, ml: -18, mr: 18, center: 1.0, wOp: 0.45, wTr: 'scale(0.88) translateY(10px)' }
       },
@@ -253,7 +253,7 @@
         body: 'When your inner world is no longer fighting the past, your energy returns home. You parent from calm presence instead of inherited triggers, hold steady boundaries, and manifest a life aligned with who you truly are.',
         badge: 'Stage III · Radiant Bloom & Phoenix Rise',
         chips: ['Conscious Parenting', 'Manifestation Coaching', 'Aligned Self-Leadership'],
-        bg: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(249,221,197,0.55), rgba(215,230,217,0.48))',
+        bg: 'linear-gradient(135deg, rgba(255,255,255,0.96), rgba(243,217,198,0.52), rgba(220,232,224,0.52))',
         wa: 'Hi Kusumaa, I resonate with Stage 3 (Manifest & Conscious Parenting) and would love to explore coaching.',
         rot: { ol: -62, or: 62, ml: -34, mr: 34, center: 1.06, wOp: 1, wTr: 'scale(1.04) translateY(-6px)' }
       }
@@ -318,19 +318,19 @@
     const renderSlider = (val) => {
       const v = Number(val);
       if (v < 34) {
-        sliderPanel.style.background = 'linear-gradient(135deg, #EFE9F7, #F5EEF8)';
+        sliderPanel.style.background = 'linear-gradient(135deg, #F5E6DC, #FAF2EC)';
         if (badge) badge.textContent = 'Old Survival Pattern';
         if (cDialogue) cDialogue.textContent = '“If I say no or make one mistake, people will pull away or judge me.”';
         if (cRelations) cRelations.textContent = '“I over-give, walk on eggshells, or snap at my child when overwhelmed—then drown in guilt.”';
         if (cBody) cBody.textContent = '“Tight jaw, racing thoughts at 2 AM, exhausted yet unable to truly rest.”';
       } else if (v < 70) {
-        sliderPanel.style.background = 'linear-gradient(135deg, #FAF0F5, #FDF6EE)';
+        sliderPanel.style.background = 'linear-gradient(135deg, #F6EDE2, #FAF5EE)';
         if (badge) badge.textContent = `Gentle Shift (${v}%)`;
         if (cDialogue) cDialogue.textContent = '“I notice my inner critic activating—and I can pause with curiosity instead of shame.”';
         if (cRelations) cRelations.textContent = '“I catch old triggers before reacting, taking one calm breath before responding.”';
         if (cBody) cBody.textContent = '“My shoulders soften, my exhale lengthens, and I begin trusting my own pace.”';
       } else {
-        sliderPanel.style.background = 'linear-gradient(135deg, #EDF5EE, #FDF6EE, #FBF0DF)';
+        sliderPanel.style.background = 'linear-gradient(135deg, #E5F0E8, #FAF5EE, #F8EFE0)';
         if (badge) badge.textContent = 'Grounded Alchemy';
         if (cDialogue) cDialogue.textContent = '“I am inherently worthy—even when I rest, set a firm boundary, or choose myself.”';
         if (cRelations) cRelations.textContent = '“I parent and love from calm presence, breaking generational patterns with warmth.”';
