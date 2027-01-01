@@ -977,6 +977,7 @@ a {
 
 @container (width < 640px) {
   .mirror-table,
+  .mirror-table caption,
   .mirror-table thead,
   .mirror-table tbody,
   .mirror-table tr,
