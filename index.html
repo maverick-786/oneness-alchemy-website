@@ -23,10 +23,13 @@
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/fluidic.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Oneness Alchemy", "url": "https://maverick-786.github.io/oneness-alchemy-website/", "image": "https://maverick-786.github.io/oneness-alchemy-website/assets/brand/og-share-card.png", "description": "Holistic emotional healing, inner child work, trauma recovery, conscious parenting, and manifestation coaching by Kusumaa Kanumuri.", "founder": {"@type": "Person", "name": "Kusumaa Kanumuri"}, "sameAs": ["https://www.instagram.com/onenessalchemy/"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens in our very first 30-minute call?", "acceptedAnswer": {"@type": "Answer", "text": "It is a calm, zero-pressure conversation\u2014never a sales pitch. We gently explore what feels heavy or repetitive right now, answer your questions about Kusumaa's approach, and decide together whether 1:1 sessions feel like a safe fit."}}, {"@type": "Question", "name": "Is this coaching or clinical psychotherapy?", "acceptedAnswer": {"@type": "Answer", "text": "Kusumaa holds an M.A. in Psychology (Counselling) and Life Membership with the British Counselling & Psychotherapy Association (BCPA), integrating psychological insight with trauma-informed coaching (inner child reparenting, Complex Internal Family Systems tools, conscious parenting, and manifestation). For acute psychiatric crises or medication, we always encourage partnering with a licensed psychiatrist or clinical psychotherapist."}}, {"@type": "Question", "name": "Are my sessions completely private and confidential?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, 100%. Everything shared in your sessions, intake notes, and enquiries is held in strict confidence inside a warm, judgment-free space. Read our full Privacy & Confidentiality Commitment anytime in the footer."}}, {"@type": "Question", "name": "How many sessions will I need for lasting shifts?", "acceptedAnswer": {"@type": "Answer", "text": "Many clients feel noticeably lighter and clearer after their first session. For lasting shifts in lifelong patterns\u2014healing childhood wounds, recovering from narcissistic dynamics, or moving beyond reactive parenting\u2014clients typically work with Kusumaa over 6 to 12 weekly or bi-weekly sessions."}}, {"@type": "Question", "name": "Do you work with international and NRI clients across time zones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All 1:1 sessions take place online via private video call, with flexible slots accommodating India (IST), the US, UK, UAE, Europe, Singapore, and Australia."}}]}</script>
 </head>
-<body>
+<body class="fluidic-page">
+  <canvas id="oa-aurora-canvas" class="oa-aurora-canvas" aria-hidden="true"></canvas>
+
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
   <header class="site-header">
@@ -68,16 +71,34 @@
 
   <main id="main-content" tabindex="-1">
 
-    <!-- 1. Hero (Copy & CTAs FIRST on Mobile Above-the-Fold!) -->
+        <!-- 1. Hybrid Fluidic Hero (Copy & CTAs First on Mobile + Breath-Synced Living Aura) -->
     <section class="hero">
       <div class="container">
+        <div class="breath-sync-bar">
+          <div class="emotion-pills" data-emotion-pills aria-label="Choose how your inner world feels today">
+            <button type="button" class="emotion-pill is-active" data-emotion-state="inner-child" aria-pressed="true">Inner Child Wounds</button>
+            <button type="button" class="emotion-pill" data-emotion-state="nervous-system" aria-pressed="false">Exhausted &amp; On Edge</button>
+            <button type="button" class="emotion-pill" data-emotion-state="inner-critic" aria-pressed="false">Harsh Inner Critic</button>
+            <button type="button" class="emotion-pill" data-emotion-state="conscious-rise" aria-pressed="false">Break Family Cycles</button>
+          </div>
+          <button type="button" class="breath-toggle-btn" data-breath-toggle aria-pressed="true">
+            <span class="breath-dot" aria-hidden="true"></span>
+            <span data-breath-label>Breath Sync: On (Inhale 4s)</span>
+          </button>
+        </div>
+
         <div class="hero-grid">
-          <div>
-            <p class="eyebrow eyebrow--pill">✦ Welcome to Oneness Alchemy</p>
-            <h1 class="h1">A Transformative Journey Towards <em>Healing &amp; Self&#8209;Discovery</em></h1>
-            <p class="lead">Reconnect with your true self. Guided by Kusumaa Kanumuri—where emotional healing, inner alignment, and intentional manifestation restore your calmest, most authentic self.</p>
+          <div class="fluidic-morph-copy" data-morph-copy>
+            <p class="eyebrow eyebrow--pill" data-morph-eyebrow>✦ Welcome to Oneness Alchemy &middot; Inner Child &amp; Reparenting</p>
+            <h1 class="h1" data-morph-title>A Transformative Journey Towards <em>Healing &amp; Self&#8209;Discovery</em></h1>
+            <p class="lead" data-morph-desc>Reconnect with your true self. Guided by Kusumaa Kanumuri—where emotional healing, inner alignment, and intentional manifestation restore your calmest, most authentic self.</p>
+            <div class="hero-shift-strip">
+              <span class="hero-shift-tag">Gentle Shift</span>
+              <span data-morph-shift>From <strong>people-pleasing &amp; feeling never enough</strong> &rarr; to <strong>unconditional self-worth &amp; calm boundaries</strong>.</span>
+            </div>
             <div class="btn-row">
               <a href="https://calendly.com/onenessalchemy/30min" target="_blank" rel="noopener" class="btn btn--primary">✦ Begin Your Journey</a>
+              <a href="https://wa.me/919392675156?text=Hi%20Kusumaa%2C%20I%20resonated%20with%20Inner%20Child%20Healing%20on%20Oneness%20Alchemy." target="_blank" rel="noopener" class="btn btn--whatsapp" data-morph-wa>Chat on WhatsApp</a>
               <a href="#pathway-quiz" class="btn btn--secondary">2&#8209;Min Pathway Quiz</a>
             </div>
             <div class="hero-trust" aria-label="Credentials and trust highlights">
@@ -89,55 +110,82 @@
           </div>
 
           <div class="hero-visual">
-            <div class="hero-emblem-stage">
-              <img src="assets/brand/oneness-alchemy-pastel-crest.svg" alt="Oneness Alchemy ascending phoenix and lotus wholeness emblem" width="290" height="290" fetchpriority="high">
-              <div class="hero-pill-badge">Heal &middot; Align &middot; Manifest</div>
+            <div class="liquid-vessel-stage breath-inhale" data-breath-stage>
+              <div class="liquid-breath-halo" aria-hidden="true"></div>
+              <div class="liquid-morph-blob" data-morph-blob>
+                <img src="assets/brand/oneness-alchemy-pastel-crest.svg" alt="Oneness Alchemy ascending phoenix and lotus wholeness emblem" width="148" height="148" fetchpriority="high">
+                <span class="liquid-vessel-phase" data-vessel-phase>Phase I &middot; Heal</span>
+                <span class="liquid-vessel-caption" data-vessel-caption>Inner Child Safety</span>
+                <span class="liquid-vessel-cue" data-vessel-cue>Breathe in gently…</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Unified Alchemy Path (Merged Three Pillars + Approach = ~1,500px leaner!) -->
+        <!-- 2. Interactive Blooming Lotus -> Phoenix Alchemy Path -->
     <section class="section section--tint">
-      <div class="container">
-        <div class="grid-2 reveal">
-          <div>
-            <div class="alchemy-orb" role="img" aria-label="The Alchemy Path connecting Heal, Align, and Manifest">
-              <div class="alchemy-orb-core">✦ ALCHEMY ✦</div>
-              <span class="orb-tag orb-tag--1">1 · Heal</span>
-              <span class="orb-tag orb-tag--2">2 · Align</span>
-              <span class="orb-tag orb-tag--3">3 · Manifest</span>
+      <div class="container reveal">
+        <div class="center-head" style="margin-bottom:1.75rem;">
+          <p class="eyebrow">The Alchemy Path</p>
+          <h2 class="h2">Watch Your Healing Unfold: <em>Heal &middot; Align &middot; Manifest</em></h2>
+          <p class="lead">Tap each stage below to bloom the Lotus into an Ascending Phoenix and explore where your journey meets you today.</p>
+        </div>
+
+        <div class="lotus-dial-shell" data-lotus-dial>
+          <div class="lotus-dial-head">
+            <div class="lotus-stage-tabs" role="tablist" aria-label="The Three Stages of Oneness Alchemy">
+              <button type="button" role="tab" class="lotus-stage-tab is-active" data-lotus-tab="0" aria-selected="true">I &middot; Seed &amp; Heal</button>
+              <button type="button" role="tab" class="lotus-stage-tab" data-lotus-tab="1" aria-selected="false">II &middot; Bud &amp; Align</button>
+              <button type="button" role="tab" class="lotus-stage-tab" data-lotus-tab="2" aria-selected="false">III &middot; Bloom &amp; Manifest</button>
             </div>
+            <span style="font-size:0.82rem;color:var(--oa-amethyst);font-weight:500;">Tap a stage to bloom the emblem</span>
           </div>
 
-          <div>
-            <p class="eyebrow">The Alchemy Path</p>
-            <h2 class="h2">Heal &middot; <em>Align</em> &middot; Manifest</h2>
-            <blockquote class="quote-block">&ldquo;True transformation begins within—by healing past wounds, aligning with your authentic self, and consciously creating the life you desire.&rdquo;</blockquote>
+          <div class="lotus-dial-grid">
+            <div class="lotus-svg-stage">
+              <svg viewBox="0 0 300 250" aria-label="Blooming Lotus transforming into Ascending Phoenix">
+                <defs>
+                  <radialGradient id="oaLotusGlow" cx="50%" cy="55%" r="50%">
+                    <stop offset="0%" stop-color="#E8C170" stop-opacity="0.45"/>
+                    <stop offset="65%" stop-color="#E4D8F5" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#FDF6EE" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="oaGoldLine" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#E8C170"/>
+                    <stop offset="100%" stop-color="#B8862D"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="150" cy="142" r="102" fill="url(#oaLotusGlow)"/>
+                <ellipse cx="150" cy="200" rx="88" ry="13" fill="none" stroke="#664894" stroke-opacity="0.2" stroke-width="1.2"/>
+                <ellipse cx="150" cy="200" rx="54" ry="8" fill="none" stroke="#B8862D" stroke-opacity="0.38" stroke-width="1.2"/>
+                <g id="oa-phoenix-wings" class="oa-phoenix-wings" style="opacity:0.08;transform:scale(0.72) translateY(22px);">
+                  <path d="M150 132 C125 90, 74 72, 46 86 C68 112, 98 128, 134 142" fill="none" stroke="url(#oaGoldLine)" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M150 132 C175 90, 226 72, 254 86 C232 112, 202 128, 166 142" fill="none" stroke="url(#oaGoldLine)" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M150 112 C142 94, 144 76, 150 62 C156 76, 158 94, 150 112 Z" fill="#E8C170" fill-opacity="0.88"/>
+                  <circle cx="150" cy="44" r="4" fill="#B8862D"/>
+                </g>
+                <path id="oa-petal-ol" class="oa-petal" d="M150 185 C124 160, 124 115, 150 92 C164 118, 164 160, 150 185 Z" fill="#E4D8F5" fill-opacity="0.72" stroke="#664894" stroke-width="1.5"/>
+                <path id="oa-petal-or" class="oa-petal" d="M150 185 C136 160, 136 118, 150 92 C176 115, 176 160, 150 185 Z" fill="#E4D8F5" fill-opacity="0.72" stroke="#664894" stroke-width="1.5"/>
+                <path id="oa-petal-ml" class="oa-petal" d="M150 185 C128 158, 128 112, 150 86 C162 115, 162 158, 150 185 Z" fill="#F5E0EE" fill-opacity="0.88" stroke="#664894" stroke-width="1.5"/>
+                <path id="oa-petal-mr" class="oa-petal" d="M150 185 C138 158, 138 115, 150 86 C172 112, 172 158, 150 185 Z" fill="#F5E0EE" fill-opacity="0.88" stroke="#664894" stroke-width="1.5"/>
+                <path id="oa-petal-center" class="oa-petal" d="M150 185 C132 155, 132 108, 150 80 C168 108, 168 155, 150 185 Z" fill="#FDF6EE" stroke="#B8862D" stroke-width="1.8"/>
+                <circle cx="150" cy="172" r="7" fill="#E8C170" stroke="#2E1F3E" stroke-width="1.5"/>
+              </svg>
+              <span class="lotus-stage-badge" data-lotus-badge>Stage I &middot; Grounded Roots &amp; Safety</span>
+            </div>
 
-            <div class="pillar-stack">
-              <div class="pillar-row">
-                <span class="oa-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-4.35-9-8.5C1 9.2 2.8 5 6.8 5c2.2 0 3.9 1.2 5.2 2.8C13.3 6.2 15 5 17.2 5 21.2 5 23 9.2 21 12.5c-2.5 4.15-9 8.5-9 8.5Z"/></svg></span>
-                <div>
-                  <h3>Heal</h3>
-                  <p>Release childhood wounds, self-doubt, and nervous-system survival patterns at a pace that feels safe.</p>
-                </div>
+            <div class="lotus-stage-details">
+              <p class="eyebrow" data-lotus-kicker>Stage 01 &middot; Heal (The Root)</p>
+              <h3 class="h3" data-lotus-heading>Create Safety Beneath the Surface Before Anything Else</h3>
+              <p data-lotus-body style="color:var(--oa-ink-body);margin-bottom:1.1rem;">Like a lotus seed resting quietly in calm water, healing begins with safety—not force. We soothe your nervous system, hold space for trauma recovery and narcissistic abuse healing, and help protective parts feel seen without judgment.</p>
+              <div class="chip-row" data-lotus-chips style="margin:0 0 1.25rem;">
+                <span class="chip">Trauma Recovery Healing</span>
+                <span class="chip">Narcissistic Abuse Coaching</span>
+                <span class="chip">Nervous System Calm</span>
               </div>
-              <div class="pillar-row">
-                <span class="oa-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
-                <div>
-                  <h3>Align</h3>
-                  <p>Quiet external noise and people-pleasing so your choices come from self-trust rather than fear.</p>
-                </div>
-              </div>
-              <div class="pillar-row">
-                <span class="oa-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg></span>
-                <div>
-                  <h3>Manifest</h3>
-                  <p>Turn inner safety and clear vision into calm confidence, healthy relationships, and inspired action.</p>
-                </div>
-              </div>
+              <a href="https://wa.me/919392675156" target="_blank" rel="noopener" class="btn btn--secondary" data-lotus-wa>Start at This Stage on WhatsApp &rarr;</a>
             </div>
           </div>
         </div>
@@ -296,6 +344,35 @@
         <p class="eyebrow">Recognize the Pattern</p>
         <h2 class="h2">How Early Experiences Show Up in <em>Adult Life</em></h2>
         <p class="lead">Noticing these patterns never means something is wrong with you. They were intelligent ways your younger self stayed safe—and they can be gently unwound.</p>
+
+                <div class="alchemy-slider-panel" data-alchemy-slider>
+          <div class="alchemy-slider-top">
+            <div>
+              <p class="eyebrow" style="margin-bottom:0.2rem;">Interactive Shift</p>
+              <h3 class="h3" style="margin:0;">Slide to Feel the Shift: <em>Survival Mode &rarr; Grounded Calm</em></h3>
+            </div>
+            <span class="alchemy-slider-pill" data-slider-badge>Gentle Shift (50%)</span>
+          </div>
+          <div class="alchemy-range-labels">
+            <span>Before Coaching (Old Pattern)</span>
+            <span>After Alchemy (Grounded Self)</span>
+          </div>
+          <input type="range" min="0" max="100" value="50" class="oa-alchemy-range" aria-label="Slide from old emotional survival pattern to grounded alchemy">
+          <div class="alchemy-mirror-cards">
+            <div class="alchemy-mirror-card">
+              <h3>Inner Dialogue</h3>
+              <p data-slider-dialogue></p>
+            </div>
+            <div class="alchemy-mirror-card">
+              <h3>Relationships &amp; Parenting</h3>
+              <p data-slider-relations></p>
+            </div>
+            <div class="alchemy-mirror-card">
+              <h3>Body &amp; Nervous System</h3>
+              <p data-slider-body></p>
+            </div>
+          </div>
+        </div>
 
         <div tabindex="0" role="region" aria-labelledby="mirror-caption" class="table-wrapper">
           <p id="mirror-caption" class="mirror-table-banner">Childhood emotional patterns and how healing gently transforms them</p>
@@ -544,5 +621,6 @@
 
   <script src="assets/js/site-config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/fluidic.js" defer></script>
 </body>
 </html>
