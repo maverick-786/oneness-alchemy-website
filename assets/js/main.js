@@ -496,6 +496,7 @@
         ? `<a href="https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(`Hi Kusumaa, I took the Oneness Alchemy self-check and it recommended ${rec.name}. I'd love to explore a session.`)}" target="_blank" rel="noopener" class="btn btn--whatsapp">Discuss on WhatsApp</a>`
         : `<a href="${cfg.calendlyUrl || 'https://calendly.com/onenessalchemy/30min'}" target="_blank" rel="noopener" class="btn btn--secondary">Book Free 30-Min Call</a>`;
 
+      const basePrefix = quizEl.dataset.basePrefix || '';
       quizEl.innerHTML = `
         <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:100%"></div></div>
         <div class="quiz-result">
@@ -503,7 +504,7 @@
           <h3 class="h2" style="font-size:clamp(1.45rem,2.6vw,2rem);margin-bottom:0.7rem;">${rec.name}</h3>
           <p style="margin:0 0 1.4rem;color:var(--oa-ink-body);">${rec.desc}</p>
           <div class="btn-row">
-            <a href="${rec.href}" class="btn btn--primary">Explore ${rec.name} &rarr;</a>
+            <a href="${basePrefix}${rec.href}" class="btn btn--primary">Explore ${rec.name} &rarr;</a>
             ${secondaryBtn}
           </div>
           <div>

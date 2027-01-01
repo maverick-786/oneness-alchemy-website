@@ -1,0 +1,577 @@
+/* ==========================================================================
+   Oneness Alchemy — Fluidic UI/UX Design Layer (Hybrid Liquid Sanctuary + Living Lotus)
+   Built on top of tokens.css + styles.css · 100% GPU-composited · WCAG AA · Reduced-Motion Safe
+   ========================================================================== */
+
+/* ---- Top Preview Switcher Bar (Preview Routes Only) ---- */
+.preview-switcher-bar {
+  position: relative;
+  z-index: 980;
+  background: var(--oa-ink-dark);
+  color: #FDF6EE;
+  font-size: 0.78rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid rgba(232, 193, 112, 0.35);
+}
+
+.preview-switcher-inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.preview-switcher-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(253, 246, 238, 0.88);
+}
+
+.preview-switcher-label strong {
+  color: var(--oa-gold-soft);
+}
+
+.preview-switcher-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.preview-switcher-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(253, 246, 238, 0.22);
+  color: #FDF6EE;
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.preview-switcher-links a:hover {
+  border-color: var(--oa-gold-soft);
+  background: rgba(232, 193, 112, 0.16);
+}
+
+.preview-switcher-links a[aria-current="page"] {
+  background: var(--oa-gold-soft);
+  color: var(--oa-ink-dark);
+  border-color: var(--oa-gold-soft);
+  font-weight: 600;
+}
+
+/* ---- Living Watercolor Aurora Canvas ---- */
+.oa-aurora-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.88;
+}
+
+.fluidic-page .site-header,
+.fluidic-page main,
+.fluidic-page .site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.fluidic-page .hero {
+  background: transparent;
+}
+
+/* ---- Liquid Glass Surfaces ---- */
+.fluidic-glass {
+  background: rgba(255, 252, 248, 0.76);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(102, 72, 148, 0.15);
+  box-shadow: 0 22px 58px rgba(46, 31, 62, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* ---- Compact Breath-Sync Pill ---- */
+.breath-sync-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.breath-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.92rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(102, 72, 148, 0.22);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--oa-ink-dark);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.breath-toggle-btn:hover {
+  background: var(--oa-lavender-soft);
+  border-color: var(--oa-amethyst);
+}
+
+.breath-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--oa-amethyst);
+  transition: transform 4s ease, background-color 0.3s ease;
+}
+
+.breath-toggle-btn[aria-pressed="false"] .breath-dot {
+  background: var(--oa-ink-muted);
+}
+
+/* ---- Emotional State Fluid Selector (Hero) ---- */
+.emotion-switcher {
+  margin-bottom: 1.5rem;
+}
+
+.emotion-switcher-label {
+  margin: 0 0 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oa-amethyst);
+}
+
+.emotion-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.emotion-pill {
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(102, 72, 148, 0.22);
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--oa-ink-dark);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.emotion-pill:hover {
+  border-color: var(--oa-amethyst);
+  background: var(--oa-lavender-tint);
+  transform: translateY(-1px);
+}
+
+.emotion-pill.is-active,
+.emotion-pill[aria-pressed="true"] {
+  background: var(--oa-ink-dark);
+  color: #FDF6EE;
+  border-color: var(--oa-gold);
+  box-shadow: 0 10px 24px rgba(46, 31, 62, 0.2);
+}
+
+.fluidic-morph-copy {
+  transition: opacity 0.26s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fluidic-morph-copy.is-swapping {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.hero-shift-strip {
+  margin: 1rem 0 1.4rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(102, 72, 148, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--oa-ink-body);
+}
+
+.hero-shift-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oa-gold-ink, #7C5318);
+}
+
+/* ---- Morphing Organic Hero Vessel + Breath Halo ---- */
+.liquid-vessel-stage {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+}
+
+.liquid-breath-halo {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(184, 134, 45, 0.42);
+  background: radial-gradient(circle at 35% 30%, rgba(228, 216, 245, 0.55), rgba(245, 224, 238, 0.38) 55%, rgba(249, 221, 197, 0.32));
+  transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), opacity 4s ease;
+}
+
+.liquid-vessel-stage.breath-inhale .liquid-breath-halo {
+  transform: scale(1.08);
+  opacity: 0.95;
+}
+
+.liquid-vessel-stage.breath-hold .liquid-breath-halo {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+.liquid-vessel-stage.breath-exhale .liquid-breath-halo {
+  transform: scale(0.93);
+  opacity: 0.58;
+  transition-duration: 6s;
+}
+
+.liquid-morph-blob {
+  position: relative;
+  z-index: 2;
+  width: 80%;
+  height: 80%;
+  border-radius: 58% 42% 48% 52% / 46% 54% 46% 54%;
+  background: radial-gradient(circle at 30% 25%, #FFFFFF, #E4D8F5 58%, #F5E0EE 100%);
+  border: 1px solid rgba(102, 72, 148, 0.16);
+  box-shadow: 0 24px 55px rgba(46, 31, 62, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.4rem;
+  animation: oaLiquidBlob 9.5s ease-in-out infinite;
+  transition: background 0.9s ease;
+}
+
+.liquid-morph-blob img {
+  width: 148px;
+  height: 148px;
+  object-fit: contain;
+  margin-bottom: 0.45rem;
+}
+
+.liquid-vessel-phase {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--oa-amethyst);
+}
+
+.liquid-vessel-caption {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--oa-ink-dark);
+  margin-top: 0.15rem;
+}
+
+.liquid-vessel-cue {
+  font-size: 0.78rem;
+  color: var(--oa-ink-muted);
+  margin-top: 0.35rem;
+}
+
+@keyframes oaLiquidBlob {
+  0%, 100% {
+    border-radius: 58% 42% 48% 52% / 46% 54% 46% 54%;
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    border-radius: 44% 56% 58% 42% / 55% 42% 58% 45%;
+    transform: translate3d(0, -8px, 0);
+  }
+  66% {
+    border-radius: 52% 48% 40% 60% / 42% 58% 42% 58%;
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+/* ---- Interactive Blooming Lotus -> Phoenix Alchemy Dial ---- */
+.lotus-dial-shell {
+  border-radius: var(--radius-xl, 28px);
+  padding: clamp(1.5rem, 3.2vw, 2.6rem);
+  border: 1px solid var(--oa-border);
+  box-shadow: var(--oa-shadow-md);
+  transition: background 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(228, 216, 245, 0.5));
+}
+
+.lotus-dial-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(102, 72, 148, 0.14);
+}
+
+.lotus-stage-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.32rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(102, 72, 148, 0.16);
+}
+
+.lotus-stage-tab {
+  padding: 0.52rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--oa-ink-dark);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lotus-stage-tab:hover {
+  background: var(--oa-lavender-tint);
+}
+
+.lotus-stage-tab.is-active,
+.lotus-stage-tab[aria-selected="true"] {
+  background: var(--oa-ink-dark);
+  color: #FDF6EE;
+  box-shadow: 0 8px 20px rgba(46, 31, 62, 0.2);
+}
+
+.lotus-dial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding-top: 1.65rem;
+}
+
+.lotus-svg-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lotus-svg-stage svg {
+  width: min(100%, 285px);
+  height: auto;
+  overflow: visible;
+}
+
+.oa-petal {
+  transform-origin: 150px 185px;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), fill 0.8s ease;
+}
+
+.oa-phoenix-wings {
+  transform-origin: 150px 145px;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+}
+
+.lotus-stage-badge {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.34rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(102, 72, 148, 0.16);
+  color: var(--oa-amethyst-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.lotus-stage-details .h3 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  margin: 0.35rem 0 0.75rem;
+}
+
+/* ---- Interactive Tactile Emotional Alchemy Slider ---- */
+.alchemy-slider-panel {
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2.2rem);
+  border: 1px solid var(--oa-border);
+  box-shadow: var(--oa-shadow-md);
+  margin-bottom: 2rem;
+  transition: background 0.65s ease;
+  background: linear-gradient(135deg, #FAF0F5, #FDF6EE);
+}
+
+.alchemy-slider-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.alchemy-slider-pill {
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--oa-ink-dark);
+  color: var(--oa-gold-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.alchemy-range-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
+}
+
+.alchemy-range-labels span:first-child {
+  color: var(--oa-amethyst-deep);
+}
+
+.alchemy-range-labels span:last-child {
+  color: var(--oa-sage-ink);
+  text-align: right;
+}
+
+input[type="range"].oa-alchemy-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #D9CEE8 0%, #F5E0EE 50%, #D7E6D9 100%);
+  cursor: pointer;
+}
+
+input[type="range"].oa-alchemy-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF7E4, #E8C170 60%, #B8862D 100%);
+  border: 2.5px solid #2E1F3E;
+  box-shadow: 0 6px 18px rgba(46, 31, 62, 0.25);
+  transition: transform 0.2s ease;
+}
+
+input[type="range"].oa-alchemy-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].oa-alchemy-range::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF7E4, #E8C170 60%, #B8862D 100%);
+  border: 2.5px solid #2E1F3E;
+  box-shadow: 0 6px 18px rgba(46, 31, 62, 0.25);
+}
+
+.alchemy-mirror-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.alchemy-mirror-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(102, 72, 148, 0.13);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.15rem;
+}
+
+.alchemy-mirror-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--oa-amethyst);
+}
+
+.alchemy-mirror-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--oa-ink-dark);
+}
+
+/* ---- Standalone Concept Showcase Helpers ---- */
+.concept-hero-card {
+  border-radius: 32px;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.concept-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 880px) {
+  .lotus-dial-grid {
+    grid-template-columns: 1fr;
+  }
+  .alchemy-mirror-cards,
+  .concept-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .liquid-vessel-stage {
+    width: min(100%, 270px);
+  }
+  .liquid-morph-blob img {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-morph-blob {
+    animation: none;
+  }
+  .liquid-breath-halo,
+  .oa-petal,
+  .oa-phoenix-wings {
+    transition: none;
+  }
+}
