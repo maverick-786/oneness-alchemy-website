@@ -926,11 +926,15 @@ a {
   --label-3: "How We Heal It Together";
 }
 
-.mirror-table caption {
+.mirror-table-banner {
+  display: block;
+  width: 100%;
+  margin: 0;
   text-align: left;
-  padding: 1.2rem 1.5rem;
+  padding: 1.15rem 1.45rem;
   font-family: var(--font-display);
   font-size: 1.12rem;
+  line-height: 1.4;
   color: var(--oa-ink-dark);
   background: var(--oa-cream);
   border-bottom: 1px solid var(--oa-border);
@@ -977,7 +981,6 @@ a {
 
 @container (width < 640px) {
   .mirror-table,
-  .mirror-table caption,
   .mirror-table thead,
   .mirror-table tbody,
   .mirror-table tr,
